@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Revontuli interactive display</title><style>*{box-sizing:border-box}html,body{margin:0;overflow:hidden;background:#080e10}main{width:480px;height:638px;transform-origin:0 0}canvas,iframe{display:block;width:480px;height:638px;border:0;touch-action:manipulation}canvas{touch-action:none}</style><main></main><script>const stage=document.querySelector('main');function fit(){stage.style.transform='scale('+Math.min(innerWidth/480,innerHeight/638)+')'}addEventListener('resize',fit);fit();var Module;if(location.search==='?lvgl'){stage.innerHTML='<canvas width="480" height="638" aria-label="LVGL rear-seat controls"></canvas>';window.seatPointer=[0,0,0];
+Module={locateFile:(name, prefix)=>prefix+name+"?v=home-motion"};
+const c=document.querySelector('canvas');
+function move(e){const r=c.getBoundingClientRect();seatPointer[0]=Math.floor((e.clientX-r.left)*c.width/r.width);seatPointer[1]=Math.floor((e.clientY-r.top)*c.height/r.height);}
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);move(e);seatPointer[2]=1};
+c.onpointermove=move;
+c.onpointerup=c.onpointercancel=c.onlostpointercapture=()=>seatPointer[2]=0;
+
+const script=document.createElement('script');script.src='revontuli-lvgl.js?v=home-motion';document.body.append(script);}else{const web=document.createElement('iframe');web.title='Web rear-seat controls';web.onload=()=>web.contentDocument.documentElement.classList.add('mobile-device');web.src='../design/?v=phone-fit-2';stage.append(web);}</script></html>
